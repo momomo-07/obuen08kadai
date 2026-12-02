@@ -3,6 +3,13 @@ import random # ランダムデータ作成のためのライブラリ
 
 app = Flask(__name__)
 
+# 接待モード時にプレイヤーの手に対してCPUが出す「負ける手」
+SETTAI_CPU_HAND = {
+    "rock": "scissor",
+    "scissor": "paper",
+    "paper": "rock",
+}
+
 # 1. プロジェクトのトップ（じゃんけんアプリや、課題のアプリへのリンクを配置するだけ）
 @app.route('/')
 def index():
@@ -12,6 +19,8 @@ def index():
 # 2. じゃんけんアプリの入力フォーム
 @app.route('/janken')
 def janken():
+    # URLのクエリ ?is_settai=1 を見て初期チェック状態を決める
+    is_settai = request.args.get("is_settai") == "1"
     # じゃんけんの入力画面のテンプレートを呼び出し
     return render_template('janken_form.html')
 
@@ -30,37 +39,37 @@ def janken_play():
     # <input type="radio" id="hand_paper" value="paper" name="hand">
     hand = request.form.get("hand", None)
 
-    # リストの中からランダムに選ぶ
-    cpu = random.choice(["rock", "scissor", "paper"])
+    # 接待モードのチェック状態を取得（チェック時のみ値が入る）
+    is_settai = bool(request.form.get("is_settai"))
+
+    # 接待モードONのときの処理
+    if is_settai:
+        if not hand:  # 手が未選択（None）の場合はグーにする
+            hand = "rock"
+        cpu = SETTAI_CPU_HAND[hand]
+    else:
+        cpu = random.choice(["rock", "scissor", "paper"])
+
+        
 
     # じゃんけん処理
-    if hand == cpu:
-        result_message = "あいこ"
+    is_win = False
+    if hand and SETTAI_CPU_HAND.get(hand) == cpu:
+        result_message = "あなたの勝ちです！"
+        is_win = True
+    elif hand and hand == cpu:
+        result_message = "あいこです"
     else:
-        if hand == "rock":
-            if cpu == "scissor":
-                result_message = "{}の勝ち".format(name)
-            else:
-                result_message = "{}の負け".format(name)
-        elif hand == "scissor":
-            if cpu == "paper":
-                result_message = "{}の勝ち".format(name)
-            else:
-                result_message = "{}の負け".format(name)
-        elif hand == "paper":
-            if cpu == "rock":
-                result_message = "{}の勝ち".format(name)
-            else:
-                result_message = "{}の負け".format(name)
-        else:
-            result_message = "後出しはダメです。"
+        result_message = "あなたの負けです..."
 
     # 渡したいデータを先に定義しておいてもいいし、テンプレートを先に作っておいても良い
     return render_template('janken_play.html',
                            result_message=result_message,
                            name=name,
                            hand=hand,
-                           cpu=cpu)
+                           cpu=cpu,
+                           is_win=is_win,
+                           is_settai=is_settai)
     # pass # 関数の中身を空にできないので、pass構文を使って埋めてます
 
 

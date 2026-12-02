@@ -39,8 +39,15 @@
         </figcaption>
       </figure>
     </section>
+    {% if is_win %}
+    <h2 style="color: red;">{{ result_message }}</h2>
+    {% else %}
     <h2>{{ result_message }}</h2>
-    <button type="button" onclick="window.history.back(); return false;">戻る</button>
-  </main>
+    {% endif %}
+    {% if is_settai %}
+    <a href="{{ url_for('janken', is_settai=1) }}"><button type="button">戻る</button></a>
+    {% else %}
+    <a href="{{ url_for('janken') }}"><button type="button">戻る</button></a>
+    {% endif %}
 </body>
 </html>
