@@ -1,0 +1,7 @@
+$ cd ~/work/oop2/K00000_08
+$ cat << 'EOF' > .gitignore
+__pycache__/
+*.py[cod]
+.DS_Store
+.python-version
+EOF
