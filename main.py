@@ -11,7 +11,15 @@ SETTAI_CPU_HAND = {
     "paper": "rock",
 }
 
-
+URANAI_RESULTS = [5, 1, 3, 2, 4]
+URANAI_MESSAGES = {
+    5: "最高の一日になります！何事もうまくいくでしょう。",
+    4: "良いことがありそうです。積極的に行動しましょう。",
+    3: "平穏な一日です。いつも通りのペースを大切に。",
+    2: "少し注意が必要な日です。忘れ物に気をつけましょう。",
+    1: "今日は無理をせず、ゆっくり休むのが吉です。",
+}
+INVALID_INPUT_MESSAGE = "入力不備で占えませんでした"
 
 # 1. プロジェクトのトップ（じゃんけんアプリや、課題のアプリへのリンクを配置するだけ）
 @app.route('/')
@@ -76,6 +84,25 @@ def janken_play():
     # pass # 関数の中身を空にできないので、pass構文を使って埋めてます
 
 #占い
+def calculate_uranai(birthday_str, name_str):
+    name = (name_str or "").strip()
+    if not name or not birthday_str:
+        return 1, INVALID_INPUT_MESSAGE, name
+
+    try:
+        birth_date = datetime.strptime(birthday_str, "%Y-%m-%d")
+    except ValueError:
+        return 1, INVALID_INPUT_MESSAGE, name
+
+    today_int = int(datetime.now().strftime("%Y%m%d"))
+    birth_int = int(birth_date.strftime("%Y%m%d"))
+
+    diff = abs(today_int - birth_int)
+    index = (diff * len(name)) % 5
+    rank = URANAI_RESULTS[index]
+    message = URANAI_MESSAGES[rank]
+    return rank, message, name
+
 @app.route('/uranai')
 def uranai():
     return render_template('uranai_form.html')
