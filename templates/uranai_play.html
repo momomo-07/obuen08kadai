@@ -10,13 +10,22 @@
   <main class="uranai-container">
     <h1>占い結果</h1>
 
-    <div class="result-card rank-{{ rank }}">
-      <p class="target-info">
-        {{ name if name else "未入力" }} さん（生年月日：{{ birthday if birthday else "未入力" }}）
-      </p>
-      <p class="rank-label">運勢レベル</p>
-      <p class="rank-value">{{ rank }} / 5</p>
-      <p class="result-message">{{ message }}</p>
+    <p class="target-info">
+      {{ name if name else "未入力" }} さん（生年月日：{{ birthday if birthday else "未入力" }}）
+    </p>
+
+    <div class="crystal-stage rank-{{ rank }}">
+      <img src="{{ url_for('static', filename='uranai_suisyou.png') }}" alt="水晶" class="crystal-img">
+      <div class="crystal-overlay">
+        <p class="crystal-rank">運勢 {{ rank }} / 5</p>
+        <p class="crystal-message">{{ message }}</p>
+      </div>
+      {% if rank in [3, 4, 5] %}
+      <img src="{{ url_for('static', filename='kirakira5.png') }}" alt="" class="kirakira kira-1" aria-hidden="true">
+      <img src="{{ url_for('static', filename='kirakira5.png') }}" alt="" class="kirakira kira-2" aria-hidden="true">
+      <img src="{{ url_for('static', filename='kirakira5.png') }}" alt="" class="kirakira kira-3" aria-hidden="true">
+      <img src="{{ url_for('static', filename='kirakira5.png') }}" alt="" class="kirakira kira-4" aria-hidden="true">
+      {% endif %}
     </div>
 
     <div class="nav-links">

@@ -114,3 +114,96 @@ h1 {
 .nav-links a:hover {
   text-decoration: underline;
 }
+
+.target-info {
+  margin: 8px 0 16px;
+  font-size: 0.95rem;
+  color: #555;
+}
+
+.crystal-stage {
+  position: relative;
+  width: 300px;
+  max-width: 100%;
+  margin: 12px auto 24px;
+}
+
+.crystal-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 水晶の球体部分（上部〜中央）に文字を配置 */
+.crystal-overlay {
+  position: absolute;
+  top: 12%;
+  left: 18%;
+  width: 64%;
+  height: 54%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  text-align: center;
+  border-radius: 50%;
+  color: #1e293b;
+  text-shadow: 0 1px 4px rgba(255, 255, 255, 0.95), 0 0 8px rgba(255, 255, 255, 0.85);
+  pointer-events: none;
+}
+
+.crystal-rank {
+  margin: 0 0 6px;
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #2956d4;
+}
+
+.crystal-message {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: bold;
+  line-height: 1.4;
+}
+
+.kirakira {
+  position: absolute;
+  width: 68px;
+  height: auto;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* 水晶の周囲に配置（必要に応じて top / left / right / bottom を微調整） */
+.kira-1 {
+  top: -12px;
+  left: -18px;
+  transform: rotate(-12deg);
+}
+
+.kira-2 {
+  top: 6%;
+  right: -22px;
+  width: 56px;
+  transform: scaleX(-1) rotate(10deg);
+}
+
+.kira-3 {
+  bottom: 24%;
+  left: -24px;
+  width: 54px;
+  transform: rotate(15deg);
+}
+
+.kira-4 {
+  bottom: 18%;
+  right: -18px;
+  width: 64px;
+  transform: rotate(-8deg);
+}
+
+/* もし「5」のときだけさらに豪華にしたい場合（任意） */
+.rank-5 .kirakira {
+  filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.7));
+}
