@@ -1,5 +1,6 @@
 from flask import Flask, request, render_template
 import random # ランダムデータ作成のためのライブラリ
+from datetime import datetime
 
 app = Flask(__name__)
 
@@ -9,6 +10,8 @@ SETTAI_CPU_HAND = {
     "scissor": "paper",
     "paper": "rock",
 }
+
+
 
 # 1. プロジェクトのトップ（じゃんけんアプリや、課題のアプリへのリンクを配置するだけ）
 @app.route('/')
@@ -22,7 +25,7 @@ def janken():
     # URLのクエリ ?is_settai=1 を見て初期チェック状態を決める
     is_settai = request.args.get("is_settai") == "1"
     # じゃんけんの入力画面のテンプレートを呼び出し
-    return render_template('janken_form.html')
+    return render_template('janken_form.html', is_settai=is_settai)
 
 
 # 3. じゃんけんデータ送信先とじゃんけん結果表示画面
@@ -71,6 +74,27 @@ def janken_play():
                            is_win=is_win,
                            is_settai=is_settai)
     # pass # 関数の中身を空にできないので、pass構文を使って埋めてます
+
+#占い
+@app.route('/uranai')
+def uranai():
+    return render_template('uranai_form.html')
+
+
+@app.route('/uranai/play', methods=["POST"])
+def uranai_play():
+    birthday_str = request.form.get("birthday", "")
+    name_str = request.form.get("name", "")
+
+    rank, message, name = calculate_uranai(birthday_str, name_str)
+
+    return render_template(
+        'uranai_play.html',
+        name=name,
+        birthday=birthday_str,
+        rank=rank,
+        message=message,
+    )
 
 
 if __name__ == '__main__':
