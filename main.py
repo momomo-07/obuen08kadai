@@ -61,7 +61,15 @@ def janken_play():
     else:
         cpu = random.choice(["rock", "scissor", "paper"])
 
-        
+        URANAI_RESULTS = [5, 1, 3, 2, 4]
+        URANAI_MESSAGES = {
+            5: "最高の一日になります！何事もうまくいくでしょう。",
+            4: "良いことがありそうです。積極的に行動しましょう。",
+            3: "平穏な一日です。いつも通りのペースを大切に。",
+            2: "少し注意が必要な日です。忘れ物に気をつけましょう。",
+            1: "今日は無理をせず、ゆっくり休むのが吉です。",
+        }
+        INVALID_INPUT_MESSAGE = "入力不備で占えませんでした"
 
     # じゃんけん処理
     is_win = False
